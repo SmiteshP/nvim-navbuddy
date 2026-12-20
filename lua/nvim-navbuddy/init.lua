@@ -423,7 +423,7 @@ function M.setup(user_config)
 		end, all_clients)
 
 		for _, client in ipairs(supported_clients) do
-			local buffers_of_client = vim.lsp.get_buffers_by_client_id(client.id)
+			local buffers_of_client = vim.tbl_keys(client.attached_buffers)
 
 			for _, buffer_number in ipairs(buffers_of_client) do
 				M.attach(client, buffer_number)
